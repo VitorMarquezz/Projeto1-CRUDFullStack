@@ -12,7 +12,7 @@ funciona normalmente.
 
 ## Como funciona
 
-- As senhas são salvas criptografadas com bcrypt, nunca em texto puro.
+- As senhas são salvas como hash com bcrypt, nunca em texto puro.
 - No login, o servidor gera um token JWT que expira em 1 hora.
 - O front guarda esse token e envia em toda requisição. As rotas privadas
   do servidor conferem o token antes de responder.
@@ -20,8 +20,8 @@ funciona normalmente.
 
 Fiz a primeira versão há um tempo e depois voltei para corrigir problemas
 que encontrei revisando o código: o cadastro respondia "sucesso" antes de
-salvar o usuário, havia uma rota que mostrava todos os usuários (com as
-senhas criptografadas) para qualquer pessoa, e o token não expirava nunca.
+salvar o usuário, havia uma rota que mostrava todos os usuários (com os
+hashes das senhas) para qualquer pessoa, e o token não expirava nunca.
 Depois das correções, publiquei o front na Vercel e o servidor no Render.
 
 ## Tecnologias
